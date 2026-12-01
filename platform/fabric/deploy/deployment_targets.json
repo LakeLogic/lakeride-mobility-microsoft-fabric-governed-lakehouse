@@ -1,0 +1,22 @@
+{
+  "_note": "Generated from the project's deployment target in LakeLogic Deliver. Secrets are referenced by name only.",
+  "environments": {
+    "dev": {
+      "catalog_layout": "per_domain",
+      "compute": null,
+      "container": "lakeride_dev",
+      "engine_version": "2.7.1.dev1",
+      "engine_wheel": "Files/wheels/lakelogic-2.7.1.dev1-py3-none-any.whl",
+      "landing_root": "abfss://lakeride_dev@onelake.dfs.fabric.microsoft.com/lakeride_{domain}.Lakehouse/Files/landing/{system}",
+      "log_root": "/lakehouse/default/Files/lakelogic_logs",
+      "project_root": "lakeride_dev",
+      "secret_name": null,
+      "secret_scope": null
+    }
+  },
+  "platform": "fabric",
+  "unset_environments": [
+    "staging",
+    "prod"
+  ]
+}
