@@ -65,7 +65,7 @@ Use an isolated demo workspace. You need an authenticated Azure CLI (`az login`)
 **Run independently or connect to LakeLogic Platform.** The pipelines can run without a LakeLogic Platform connection. Inspect pipeline run metadata and quality results in the LakeLogic tables within your lakehouses. If you have a LakeLogic Platform workspace, set the telemetry endpoint and supply the key at run time or from Key Vault to also send run metadata to the platform. Leave the endpoint empty to run independently.
 
 ```bash
-python platform/fabric/deploy.py --workspace lakeride_dev --lakehouse lakeride_dev
+python platform/fabric/deploy.py --workspace lakeride_dev --lakehouse lakeride
 ```
 
 Add `--domain <domain>/<system>` to deploy a single system, or `--setup-only` to create the domain lakehouses, upload contracts and import notebooks without building pipelines. `--lakehouse` is the prefix of each domain's `lakeride_<domain>` lakehouse.
