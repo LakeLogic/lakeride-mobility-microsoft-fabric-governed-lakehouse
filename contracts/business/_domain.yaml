@@ -75,3 +75,39 @@ concepts:
   Case status:
     definition: 'grain: one row per Status'
     identifier: Status
+
+products:
+  - id: sales_opportunities
+    name: Sales Opportunities
+    description: Publishes the sales pipeline with the stage and lead-source context teams use to forecast and analyse win rates.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_opportunities
+      name: Gold — Fact Opportunities
+      kind: table
+      required: true
+    - id: gold_dim_stage_name
+      name: Gold — Dim Stage Name
+      kind: table
+      required: true
+    - id: gold_dim_lead_source
+      name: Gold — Dim Lead Source
+      kind: table
+      required: true
+  - id: support_case_operations
+    name: Support Case Operations
+    description: Publishes support cases with the status, priority, origin and contact context used to track and resolve customer issues.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_cases
+      name: Gold — Fact Cases
+      kind: table
+      required: true
+    - id: gold_dim_cases_status
+      name: Gold — Dim Cases Status
+      kind: table
+      required: true
+    - id: gold_dim_origin
+      name: Gold — Dim Origin
+      kind: table
+      required: true
