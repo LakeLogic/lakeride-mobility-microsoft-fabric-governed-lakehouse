@@ -12,6 +12,8 @@ info:
   table_name: '{gold_layer}_fact_sms_logs'
   system: twilio
   domain: operations
+  data_product: sms_messaging
+  data_product_output: gold_fact_sms_logs
 
 model:
   fields:

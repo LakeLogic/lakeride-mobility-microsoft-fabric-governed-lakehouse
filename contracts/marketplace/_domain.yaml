@@ -183,6 +183,53 @@ products:
     - id: fact_surge_pricing_inference
       name: Surge Pricing Inference
       kind: table
+  - id: driver_telemetry_monitoring
+    name: Driver Telemetry Monitoring
+    description: Publishes driver location pings and daily speed summaries with their reporting-status reference, so operations can monitor driver activity and feed health.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_driver_telemetry
+      name: Gold — Fact Driver Telemetry
+      kind: table
+      required: true
+    - id: gold_dim_driver_telemetry_status
+      name: Gold — Dim Driver Telemetry Status
+      kind: table
+      required: true
+  - id: ride_demand_and_fulfilment
+    name: Ride Demand and Fulfilment
+    description: Tracks ride requests, completed trips, cancellations and trip categories so the business can see how demand converts into finished rides.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_trip_requests
+      name: Gold — Fact Trip Requests
+      kind: table
+      required: true
+    - id: gold_fact_trip_completed
+      name: Gold — Fact Trip Completed
+      kind: table
+      required: true
+    - id: gold_fact_trip_cancellations
+      name: Gold — Fact Trip Cancellations
+      kind: table
+      required: true
+    - id: gold_dim_trip_type
+      name: Gold — Dim Trip Type
+      kind: table
+      required: true
+  - id: rider_app_engagement
+    name: Rider App Engagement
+    description: Captures rider in-app events alongside the booking platform reference, so product teams can analyse how riders use each app and channel.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_rider_app_events
+      name: Gold — Fact Rider App Events
+      kind: table
+      required: true
+    - id: gold_lakeride_dim_platform
+      name: Gold — Dim Platform (Lakeride)
+      kind: table
+      required: true
 
 relationships:
 - from: Driver
