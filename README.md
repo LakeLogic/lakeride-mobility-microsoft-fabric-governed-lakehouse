@@ -105,9 +105,9 @@ Follow Marketplace requests and completed trips, join Payments charges, and insp
 
 ## Evidence and limitations
 
-![Quarantine example](docs/images/fabric_quarantine_rows.png)
+![Quarantined completed trips in Fabric, each row with the rule it broke, its contract, domain and run](docs/images/fabric_quarantine_rows.png)
 
-*LakeRide reference project · synthetic data. Rows held in `quarantine_silver_lakeride_driver_profiles`, each with the rule it broke and its category. Use your deployment's tables and logs to verify the revision you run.*
+*LakeRide reference project · synthetic data. Rows held in `quarantine_silver_lakeride_trip_completed`, each with the rule it broke (here `fare_amount_range_min`), its contract, domain and run. Use your deployment's tables and logs to verify the revision you run.*
 
 <details>
 <summary>Run summary with quality results</summary>
