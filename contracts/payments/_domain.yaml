@@ -85,8 +85,8 @@ observatory:
   # From the platform secret store — never inline. Set `enabled: false` to opt out.
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
-  endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
-  api_key: "${LAKELOGIC_API_KEY}"
+  endpoint: "${LAKELOGIC_CLOUD_ENDPOINT}"
+  api_key: "${LAKELOGIC_CLOUD_API_KEY}"
   emit_on: [success, partial, failed]
 
 # ── Compliance & Privacy ─────────────────────────────────────────────────────
@@ -138,7 +138,7 @@ concepts:
       paid and where the money went.
     identifier: payout_id
   Receipt:
-    definition: 'grain: one row per driver expense receipt'
+    definition: 'One row per driver expense receipt'
   Refund:
     definition: Refunds issued against customer payments, each one traceable back
       to the original charge and to the rider whose payment was returned. Records

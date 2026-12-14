@@ -83,8 +83,8 @@ notifications:
 observatory:
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
-  endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
-  api_key: "${LAKELOGIC_API_KEY}"
+  endpoint: "${LAKELOGIC_CLOUD_ENDPOINT}"
+  api_key: "${LAKELOGIC_CLOUD_API_KEY}"
   emit_on: [success, partial, failed]
 
 # ── Compliance & Privacy ─────────────────────────────────────────────────────

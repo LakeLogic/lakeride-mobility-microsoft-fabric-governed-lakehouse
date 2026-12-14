@@ -126,9 +126,3 @@ links:
   - name: silver_stripe_payouts
     type: table
     path: "table:`{domain_catalog_prefix}_payments`.silver.silver_stripe_payouts"
-
-downstream:
-  - type: semantic_model
-    name: "sm_lakeride_gold"
-    platform: powerbi
-    managed: false

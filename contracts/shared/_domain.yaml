@@ -1,10 +1,10 @@
 domain: shared
 
 # ── Domain Ownership ────────────────────────────────────────────────────────
-# Cross-domain Gold marts have no single business owner — the platform
-# data engineering team owns the plumbing while consumers (finance, ops,
-# growth) own the metrics. The contact below is the maintainer of the
-# join logic itself, not the business definitions.
+# Platform Data Engineering builds and runs the cross-domain Gold marts. Each mart
+# still names ONE accountable business owner in its own contract (`info.owner`),
+# e.g. Finance for gold_fact_revenue_daily. The contact below maintains the join
+# logic, not the business definitions.
 ownership:
   domain_owner: Platform Data Engineering
   team: data_engineering
@@ -64,8 +64,8 @@ notifications:
 observatory:
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
-  endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
-  api_key: "${LAKELOGIC_API_KEY}"
+  endpoint: "${LAKELOGIC_CLOUD_ENDPOINT}"
+  api_key: "${LAKELOGIC_CLOUD_API_KEY}"
   emit_on: [success, partial, failed]
 
 # ── Compliance & Privacy ─────────────────────────────────────────────────────
@@ -145,4 +145,18 @@ products:
     expected_outputs:
     - id: dim_driver_360
       name: Driver 360
+      kind: table
+  - id: campaign_reach
+    name: Campaign Reach
+    description: Who each campaign reached across email, push and web, and whether they are a rider, a driver or not yet a customer.
+    lifecycle: proposed
+    expected_outputs:
+    - id: dim_campaign
+      name: Campaign
+      kind: table
+    - id: dim_customer
+      name: Customer
+      kind: table
+    - id: fact_campaign_touch
+      name: Campaign Touch
       kind: table

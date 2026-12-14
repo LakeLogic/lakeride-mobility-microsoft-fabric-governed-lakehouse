@@ -83,12 +83,12 @@ cost:
 observatory:
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
-  # Resolved at runtime from LAKELOGIC_OBSERVATORY_ENDPOINT — set by the
+  # Resolved at runtime from LAKELOGIC_CLOUD_ENDPOINT — set by the
   # notebooks (nb_pipeline_driver, test_data_driver_all). Hardcoding a port
   # drifted every time the local API moved (8001 → 8012 etc.). Use the env
   # var so all four domains stay aligned with the running backend.
-  endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
-  api_key: "${LAKELOGIC_API_KEY}"
+  endpoint: "${LAKELOGIC_CLOUD_ENDPOINT}"
+  api_key: "${LAKELOGIC_CLOUD_API_KEY}"
   emit_on: [success, partial, failed]
 
 # ── Compliance & Privacy ─────────────────────────────────────────────────────
@@ -223,9 +223,9 @@ concepts:
       the final adjudication decision, and when it was requested and completed.
     identifier: report_id
   Driving licence:
-    definition: 'grain: one row per driver licence record'
+    definition: 'One row per driver licence record'
   Incident report:
-    definition: 'grain: one row per trust and safety incident report'
+    definition: 'One row per trust and safety incident report'
   Sms log:
     definition: Individual text messages sent and received through Twilio, each traced
       by a unique message identifier and captured with its full text content, direction,
@@ -245,9 +245,9 @@ concepts:
       journey that prompted them.
     identifier: ticket_id
   Insurance certificate:
-    definition: 'grain: one row per insurance certificate issued to a driver'
+    definition: 'One row per insurance certificate issued to a driver'
   Background check status:
-    definition: 'grain: one row per status'
+    definition: 'One row per status'
     identifier: status
   Sms log status:
     definition: A reference list of SMS delivery and processing statuses, such as
@@ -256,5 +256,5 @@ concepts:
       unique identifier that uses -1 for unknown or unrecorded statuses.
     identifier: status
   Support ticket status:
-    definition: 'grain: one row per status'
+    definition: 'One row per status'
     identifier: status

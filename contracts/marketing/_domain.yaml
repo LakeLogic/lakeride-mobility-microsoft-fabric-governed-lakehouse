@@ -83,10 +83,10 @@ cost:
 observatory:
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
-  # Resolved at runtime from LAKELOGIC_OBSERVATORY_ENDPOINT (set by the
+  # Resolved at runtime from LAKELOGIC_CLOUD_ENDPOINT (set by the
   # notebooks). Don't hardcode a port — it drifts as the local API moves.
-  endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
-  api_key: "${LAKELOGIC_API_KEY}"
+  endpoint: "${LAKELOGIC_CLOUD_ENDPOINT}"
+  api_key: "${LAKELOGIC_CLOUD_API_KEY}"
   emit_on: [success, partial, failed]
 
 # ── Compliance & Privacy ─────────────────────────────────────────────────────
@@ -208,6 +208,3 @@ concepts:
       timeline from send time through opens and link clicks, and flags whether the
       message bounced or the recipient unsubscribed. Campaign identifiers, names and
       subject lines let the business group and compare results across mailings.
-  Device: {}
-  User: {}
-  User pseudo: {}

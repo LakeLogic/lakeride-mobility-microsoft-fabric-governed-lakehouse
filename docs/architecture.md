@@ -4,7 +4,7 @@
 
 Detailed examples and repository layout for the LakeRide reference lakehouse on Microsoft Fabric.
 
-> Current inventory: 158 contracts across seven domains, including Business/Salesforce. There are 14 source-system trees plus the Shared registry. The contracts are identical to the [Databricks reference project](https://github.com/LakeLogic/lakelogic-rideflow-databricks-governed-lakehouse); only `_system.yaml` platform settings and `platform/fabric/` differ.
+> Current inventory: 163 contracts across seven domains, including Business/Salesforce. There are 14 source-system trees plus the Shared registry. The contracts are identical to the [Databricks reference project](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse); only `_system.yaml` platform settings and `platform/fabric/` differ.
 
 ## Domain boundaries
 
@@ -42,7 +42,7 @@ are inherited from `_domain.yaml` and `_system.yaml`; each contract keeps its
 dataset-specific rules beside the team that understands the data. Shared Gold
 products read other domains' outputs directly and own no sources.
 
-The 158 contracts cover CSV, JSON, PDF, image and Word input, external Python logic,
+The 163 contracts cover CSV, JSON, PDF, image and Word input, external Python logic,
 cross-domain Gold products, row-level lineage tags, freshness and volume SLOs, and SCD
 Type 2 dimensions (tracked columns, surrogate keys, effective dates, current-version
 flags and an unknown member).
@@ -112,7 +112,8 @@ system's pipeline.
 ## Configuration
 
 The deployment target in `platform/fabric/deploy/deployment_targets.json` names the
-workspace, the lakehouse prefix and the LakeLogic version or wheel.
+workspace, the lakehouse prefix and, optionally, a LakeLogic wheel. The notebooks install the latest
+LakeLogic release, 2.12.0 or newer.
 
 The `lakelogic_settings` Variable Library holds settings that change by environment.
 Its default value set allows synthetic data. The `prod` value set sets `synthetic_data`

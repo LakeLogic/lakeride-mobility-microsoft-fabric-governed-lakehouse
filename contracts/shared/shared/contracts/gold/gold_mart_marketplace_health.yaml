@@ -188,6 +188,26 @@ upstream:
   - gold_dim_date
   - gold_dim_city_master
 
+metrics:
+- name: Completion rate
+  of: City day
+  expression: SUM(completed_trips) / SUM(requested_trips)
+  unit: '%'
+  additivity: non_additive
+  description: Of the trips riders requested, the share completed. Summed counts are divided, so a
+    total over days or cities is not an average of daily rates.
+- name: Cancellation rate
+  of: City day
+  expression: SUM(cancelled_trips) / SUM(requested_trips)
+  unit: '%'
+  additivity: non_additive
+  description: Of the trips riders requested, the share cancelled.
+- name: Trips per active driver-day
+  of: City day
+  expression: SUM(completed_trips) / SUM(active_drivers)
+  additivity: non_additive
+  description: Completed trips per day a driver was active. The mart's driver_utilization_rate, over any
+    number of days or cities.
 downstream:
   - type: semantic_model
     name: "sm_lakeride_gold"
