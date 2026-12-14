@@ -10,7 +10,7 @@ ownership:
   domain_owner: Platform Data Engineering
   team: data_engineering
   contacts:
-  - name: Platform Data Lead-test
+  - name: Platform Data Lead
     role: oncall
     email: ${DOMAIN_CONTACT_MARKETPLACE}
   cost_center: platform_engineering
@@ -97,8 +97,8 @@ notifications:
 observatory:
   enabled: true
   environments: [dev, prod, staging, local, local_polars]
-  endpoint: "${LAKELOGIC_OBSERVATORY_ENDPOINT}"
-  api_key: "${LAKELOGIC_API_KEY}"
+  endpoint: "${LAKELOGIC_CLOUD_ENDPOINT}"
+  api_key: "${LAKELOGIC_CLOUD_API_KEY}"
   emit_on: [success, partial, failed]
 
 # ── Compliance & Privacy ─────────────────────────────────────────────────────
@@ -192,6 +192,10 @@ products:
       name: Gold — Fact Driver Telemetry
       kind: table
       required: true
+    - id: gold_fact_driver_telemetry_daily
+      name: Gold — Fact Driver Telemetry Daily
+      kind: table
+      required: true
     - id: gold_dim_driver_telemetry_status
       name: Gold — Dim Driver Telemetry Status
       kind: table
@@ -272,6 +276,13 @@ relationships:
   verb: places
   to: Trip request
   cardinality: one_to_many
+- from: Trip completed
+  verb: is billed by
+  to: Charge
+  cardinality: one_to_many
+  x-columns:
+    Charge: trip_id
+    Trip completed: trip_id
 concepts:
   Driver:
     definition: Driver profiles for the Lakeride marketplace hold each driver's identity

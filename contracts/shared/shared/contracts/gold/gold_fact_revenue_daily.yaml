@@ -247,6 +247,96 @@ upstream:
   - gold_dim_city_master
   - gold_dim_vehicle_type
 
+metrics:
+- name: Gross revenue
+  of: City day
+  expression: SUM(gross_revenue_amount)
+  unit: GBP
+  additivity: additive
+  description: Succeeded charges, converted to GBP at the charge day's rate.
+- name: Refund amount
+  of: City day
+  expression: SUM(refund_amount)
+  unit: GBP
+  additivity: additive
+  description: Succeeded refunds against the day's charges, in GBP.
+- name: Net revenue
+  of: City day
+  expression: SUM(net_revenue_amount)
+  unit: GBP
+  additivity: additive
+  description: Gross revenue less refunds, in GBP.
+- name: Platform commission
+  of: City day
+  expression: SUM(platform_commission_amount)
+  unit: GBP
+  additivity: additive
+  description: The platform's take from gross revenue, in GBP.
+- name: Take rate
+  of: City day
+  type: ratio
+  numerator: Platform commission
+  denominator: Gross revenue
+  unit: '%'
+  additivity: non_additive
+  description: The share of gross revenue the platform keeps.
+- name: Driver share of gross
+  of: City day
+  expression: SUM(gross_revenue_amount) - SUM(platform_commission_amount)
+  unit: GBP
+  additivity: additive
+  description: Gross revenue less the platform's commission, in GBP. Not what was paid out on the day.
+- name: Refund rate
+  of: City day
+  type: ratio
+  numerator: Refund amount
+  denominator: Gross revenue
+  unit: '%'
+  additivity: non_additive
+  description: Refunds as a share of gross revenue.
+- name: Charged trips
+  of: City day
+  expression: SUM(trip_count)
+  additivity: additive
+  description: Distinct trips with a succeeded charge, cancelled trips excluded.
+- name: Net revenue per charged trip
+  of: City day
+  type: ratio
+  numerator: Net revenue
+  denominator: Charged trips
+  unit: GBP
+  additivity: non_additive
+  description: Net revenue divided by charged trips.
+- name: Gross revenue per charged trip
+  of: City day
+  type: ratio
+  numerator: Gross revenue
+  denominator: Charged trips
+  unit: GBP
+  additivity: non_additive
+  description: Gross revenue divided by charged trips.
+- name: Unconverted charges
+  of: City day
+  expression: SUM(unconverted_count)
+  additivity: additive
+  description: Charges left out of revenue because their day had no FX rate. Never guessed.
+- name: Days with unconverted charges
+  of: City day
+  expression: COUNT(DISTINCT CASE WHEN unconverted_count > 0 THEN kpi_date END)
+  additivity: non_additive
+  description: Days on which at least one charge was left out for lack of an FX rate.
+- name: Average daily gross revenue
+  of: City day
+  expression: SUM(gross_revenue_amount) / COUNT(DISTINCT kpi_date)
+  unit: GBP
+  additivity: non_additive
+  description: Gross revenue per day that has revenue.
+- name: Average daily net revenue
+  of: City day
+  expression: SUM(net_revenue_amount) / COUNT(DISTINCT kpi_date)
+  unit: GBP
+  additivity: non_additive
+  description: Net revenue per day that has revenue.
 downstream:
   - type: semantic_model
     name: "sm_lakeride_gold"

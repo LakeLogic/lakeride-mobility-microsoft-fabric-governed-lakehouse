@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/1.0.0/schema.json",
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU10\"}}, \"settings\": {\"defaultFilterActionIsDataFilter\": true}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "page00",
+      "displayName": "Channel Spend",
+      "width": 1280,
+      "height": 720,
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 8,
+          "z": 0,
+          "width": 396,
+          "height": 84,
+          "config": "{\"name\": \"t\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 8, \"z\": 0, \"width\": 396, \"height\": 84}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Channel Spend\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"LakeRide, a fictional ride-hailing company. Synthetic data, pounds. Where the marketing money goes. Email has no ad spend.\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 4,
+          "z": 24,
+          "width": 316,
+          "height": 92,
+          "config": "{\"name\": \"fsd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 4, \"z\": 24, \"width\": 316, \"height\": 92}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.kpi_date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"kpi_date\"}, \"Name\": \"gold_mart_acquisition_cost.kpi_date\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dates'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"date\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}], \"slider\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}"
+        },
+        {
+          "x": 760,
+          "y": 12,
+          "z": 20,
+          "width": 242,
+          "height": 76,
+          "config": "{\"name\": \"fs0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 12, \"z\": 20, \"width\": 242, \"height\": 76}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.channel\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"channel\"}, \"Name\": \"gold_mart_acquisition_cost.channel\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Channel'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"items\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 100,
+          "z": 1,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 100, \"z\": 1, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.Total spend amount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total spend amount\"}, \"Name\": \"gold_mart_acquisition_cost.Total spend amount\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Spend'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 334,
+          "y": 100,
+          "z": 2,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 334, \"y\": 100, \"z\": 2, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.Total impressions (mart acquisition cost)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total impressions (mart acquisition cost)\"}, \"Name\": \"gold_mart_acquisition_cost.Total impressions (mart acquisition cost)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Impressions'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 644,
+          "y": 100,
+          "z": 3,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 100, \"z\": 3, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.Total clicks (mart acquisition cost)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total clicks (mart acquisition cost)\"}, \"Name\": \"gold_mart_acquisition_cost.Total clicks (mart acquisition cost)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Clicks'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 954,
+          "y": 100,
+          "z": 4,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 954, \"y\": 100, \"z\": 4, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.Total attributed new riders\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total attributed new riders\"}, \"Name\": \"gold_mart_acquisition_cost.Total attributed new riders\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'New riders'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 212,
+          "z": 6,
+          "width": 612,
+          "height": 488,
+          "config": "{\"name\": \"day\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 212, \"z\": 6, \"width\": 612, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"columnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_mart_acquisition_cost.kpi_date\"}], \"Y\": [{\"queryRef\": \"gold_mart_acquisition_cost.Total spend amount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"kpi_date\"}, \"Name\": \"gold_mart_acquisition_cost.kpi_date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total spend amount\"}, \"Name\": \"gold_mart_acquisition_cost.Total spend amount\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"kpi_date\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Spend by day'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}, \"selector\": {\"metadata\": \"gold_mart_acquisition_cost.Total spend amount\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 652,
+          "y": 212,
+          "z": 7,
+          "width": 604,
+          "height": 488,
+          "config": "{\"name\": \"tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 652, \"y\": 212, \"z\": 7, \"width\": 604, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_mart_acquisition_cost.channel\"}, {\"queryRef\": \"gold_mart_acquisition_cost.Total spend amount\"}, {\"queryRef\": \"gold_mart_acquisition_cost.Total clicks (mart acquisition cost)\"}, {\"queryRef\": \"gold_mart_acquisition_cost.Total attributed new riders\"}, {\"queryRef\": \"gold_mart_acquisition_cost.Cost per acquisition\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"gold_mart_acquisition_cost\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"channel\"}, \"Name\": \"gold_mart_acquisition_cost.channel\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total spend amount\"}, \"Name\": \"gold_mart_acquisition_cost.Total spend amount\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total clicks (mart acquisition cost)\"}, \"Name\": \"gold_mart_acquisition_cost.Total clicks (mart acquisition cost)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total attributed new riders\"}, \"Name\": \"gold_mart_acquisition_cost.Total attributed new riders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cost per acquisition\"}, \"Name\": \"gold_mart_acquisition_cost.Cost per acquisition\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"channel\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Channels'\"}}}}}]}, \"columnProperties\": {\"gold_mart_acquisition_cost.channel\": {\"displayName\": \"Channel\"}, \"gold_mart_acquisition_cost.Total spend amount\": {\"displayName\": \"Spend\"}, \"gold_mart_acquisition_cost.Total clicks (mart acquisition cost)\": {\"displayName\": \"Clicks\"}, \"gold_mart_acquisition_cost.Total attributed new riders\": {\"displayName\": \"New riders\"}, \"gold_mart_acquisition_cost.Cost per acquisition\": {\"displayName\": \"Cost per new rider\"}}}}"
+        }
+      ]
+    }
+  ]
+}

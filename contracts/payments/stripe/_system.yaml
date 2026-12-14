@@ -58,13 +58,18 @@ server:
     schema_policy:
       # Silver keeps only the columns its contract's model declares.
       unknown_fields: drop
+  gold:
+    schema_policy:
+      # The same in Gold: a personal field Silver holds reaches Gold only when a Gold contract
+      # declares it.
+      unknown_fields: drop
 
 environments:
   dev:
     catalog: ${FABRIC_DEV_LAKEHOUSE}
     project_root: lakeride_dev
     domain_catalog_prefix: lakeride
-    landing_path: abfss://lakeride_dev@onelake.dfs.fabric.microsoft.com/lakeride_{domain}.Lakehouse/Files/landing/{system}
+    landing_path: abfss://{project_root}@onelake.dfs.fabric.microsoft.com/{domain_catalog_prefix}_{domain}.Lakehouse/Files/landing/{system}
     log_path: /lakehouse/default/Files/lakelogic_logs
 
 contracts:

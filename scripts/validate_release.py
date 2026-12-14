@@ -1,4 +1,4 @@
-"""Static release checks for the LakeRide Databricks demo."""
+"""Static release checks for the LakeRide Fabric demo."""
 from __future__ import annotations
 import argparse, ast, pathlib, re, sys
 import yaml
@@ -21,9 +21,9 @@ def main() -> int:
         try: yaml.safe_load(path.read_text(encoding="utf-8"))
         except Exception as exc: errors.append(f"YAML parse: {path.relative_to(ROOT)}: {exc}")
     # The demo must always install the LATEST public lakelogic — it depends on
-    # fixes that ship continuously — so notebooks must NOT pin a version.
-    pattern = re.compile(r"%pip install\s+[^\n]*\blakelogic==")
-    for path in ROOT.joinpath("fabric", "notebooks").rglob("*.py"):
+    # fixes that ship continuously — so notebooks must NOT pin a version or a wheel (a minimum, `>=`, is fine).
+    pattern = re.compile(r"\blakelogic(\[[a-z,]+\])?(==| @ )")
+    for path in ROOT.joinpath("platform", "fabric", "notebooks").rglob("*.py"):
         if pattern.search(path.read_text(encoding="utf-8")):
             errors.append(f"Pinned LakeLogic dependency (demo must use latest, drop the ==): {path.relative_to(ROOT)}")
     if args.release:

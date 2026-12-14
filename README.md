@@ -8,7 +8,7 @@ Every new source adds engineering work. When teams build ingestion, transformati
 
 **LakeLogic Core standardises ingestion, transformation, validation and materialisation through executable data contracts.** Schemas, ownership, quality rules and service levels sit alongside processing definitions. Agreed metrics and business concepts give people and AI agents shared definitions to work from.
 
-LakeRide is a fictional ride-hailing business spanning seven domains and Bronze, Silver and Gold layers. It processes CSV, JSON, PDFs, images and Word documents through Fabric Spark notebooks, using OneLake and Delta Lake for storage, Fabric Data Pipelines for orchestration and a Variable Library for configuration. The contracts are the same ones that run in the [Databricks reference project](https://github.com/LakeLogic/lakelogic-rideflow-databricks-governed-lakehouse); only the platform layer differs.
+LakeRide is a fictional ride-hailing business spanning seven domains and Bronze, Silver and Gold layers. It processes CSV, JSON, PDFs, images and Word documents through Fabric Spark notebooks, using OneLake and Delta Lake for storage, Fabric Data Pipelines for orchestration and a Variable Library for configuration. The contracts are the same ones that run in the [Databricks reference project](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse); only the platform layer differs.
 
 > LakeRide is a fictional business using synthetic data. This is a community reference from the LakeLogic team, not an official Microsoft product.
 
@@ -40,11 +40,12 @@ Domains: Marketplace, Payments, Operations, Marketing, Business, Reference and S
 
 | Path | Contents |
 | --- | --- |
-| `contracts/` | Domain and system registries plus the same 158 contracts as Databricks |
+| `contracts/` | Domain and system registries plus the same 163 contracts as Databricks |
 | `platform/fabric/notebooks/` | Setup, pipeline driver, test data, SLO checks, maintenance, erasure and retention |
 | `platform/fabric/pipelines/` | One pipeline per system, the mesh orchestrator and admin, monitor, privacy and test pipelines |
 | `platform/fabric/variables/` | `lakelogic_settings` Variable Library, with a `prod` value set |
 | `platform/fabric/deploy.py` | Creates lakehouses, uploads contracts and deploys every item through the Fabric REST API |
+| `platform/reports/` | Two semantic models and five Power BI reports, with the scripts that build and publish them |
 
 ## What you can learn
 
@@ -65,7 +66,7 @@ Use an isolated demo workspace. You need an authenticated Azure CLI (`az login`)
 **Run independently or connect to LakeLogic Platform.** The pipelines can run without a LakeLogic Platform connection. Inspect pipeline run metadata and quality results in the LakeLogic tables within your lakehouses. If you have a LakeLogic Platform workspace, set the telemetry endpoint and supply the key at run time or from Key Vault to also send run metadata to the platform. Leave the endpoint empty to run independently.
 
 ```bash
-python platform/fabric/deploy.py --workspace lakeride_dev --lakehouse lakeride_dev
+python platform/fabric/deploy.py --workspace lakeride_dev --lakehouse lakeride
 ```
 
 Add `--domain <domain>/<system>` to deploy a single system, or `--setup-only` to create the domain lakehouses, upload contracts and import notebooks without building pipelines. `--lakehouse` is the prefix of each domain's `lakeride_<domain>` lakehouse.
@@ -97,6 +98,26 @@ Then run **`pl_data_00_mesh_orchestrator`** in the workspace.
 
 **Check parameters before running or rerunning:** demo pipelines can reset selected layers, and some products overwrite their outputs. Checkpoints and seed settings also affect reruns. Do not run reset-oriented pipelines against production tables.
 
+## Sample reports
+
+Five Power BI reports read the Gold tables through two semantic models, all in [`platform/reports/`](platform/reports/):
+
+| Report | What it answers |
+| --- | --- |
+| Executive (4 pages) | Revenue, take rate and completion, by day and city; refunds and cancellations; gross to net revenue step by step |
+| Campaign ROI | What the Google ads cost and what they brought back |
+| Acquisition cost | What a new rider costs, by campaign |
+| Channel spend | Where the marketing money goes |
+| Revenue by city | Revenue, refunds and trips for each city |
+
+After the pipelines have run, publish them to the workspace:
+
+```bash
+python platform/reports/deploy_to_fabric.py --workspace-id <workspace id>
+```
+
+The script finds the workspace's SQL endpoint. Then sign in once under each semantic model's data source credentials in Fabric. To change a report, edit `make_report.py` and run it again.
+
 ## Follow one data product
 
 **How do trip demand, completion and revenue vary by city and day?**
@@ -123,6 +144,6 @@ Follow Marketplace requests and completed trips, join Payments charges, and insp
 
 ## Explore further
 
-[Contract specification](https://github.com/LakeLogic/open-lakehouse-contract) | [LakeLogic Core runtime](https://github.com/LakeLogic/LakeLogic) | [Databricks reference project](https://github.com/LakeLogic/lakelogic-rideflow-databricks-governed-lakehouse) | [Architecture reference](docs/architecture.md)
+[Contract specification](https://github.com/LakeLogic/open-lakehouse-contract) | [LakeLogic Core runtime](https://github.com/LakeLogic/LakeLogic) | [Databricks reference project](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse) | [Architecture reference](docs/architecture.md)
 
 <sub>Platform layer generated by LakeLogic Lakehouse Studio from the Databricks reference contracts.</sub>

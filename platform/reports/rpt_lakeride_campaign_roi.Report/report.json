@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/1.0.0/schema.json",
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU10\"}}, \"settings\": {\"defaultFilterActionIsDataFilter\": true}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "page00",
+      "displayName": "Campaign ROI",
+      "width": 1280,
+      "height": 720,
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 8,
+          "z": 0,
+          "width": 396,
+          "height": 84,
+          "config": "{\"name\": \"t\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 8, \"z\": 0, \"width\": 396, \"height\": 84}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Campaign ROI\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"14pt\"}}]}, {\"textRuns\": [{\"value\": \"LakeRide, a fictional ride-hailing company. Synthetic data, pounds. Google Ads only: what the ads cost and the value of the conversions they brought.\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 4,
+          "z": 24,
+          "width": 316,
+          "height": 92,
+          "config": "{\"name\": \"fsd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 4, \"z\": 24, \"width\": 316, \"height\": 92}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_agg_acquisition_roi.date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"date\"}, \"Name\": \"gold_agg_acquisition_roi.date\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dates'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"date\": [{\"properties\": {\"textSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}], \"slider\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 100,
+          "z": 1,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 100, \"z\": 1, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_agg_acquisition_roi.Total cost\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Total cost\"}, \"Name\": \"gold_agg_acquisition_roi.Total cost\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ad cost'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 334,
+          "y": 100,
+          "z": 2,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 334, \"y\": 100, \"z\": 2, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_agg_acquisition_roi.Total conversion value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Total conversion value\"}, \"Name\": \"gold_agg_acquisition_roi.Total conversion value\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Conversion value'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 644,
+          "y": 100,
+          "z": 3,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 100, \"z\": 3, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_agg_acquisition_roi.Return on ad spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Return on ad spend\"}, \"Name\": \"gold_agg_acquisition_roi.Return on ad spend\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Return on ad spend'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 954,
+          "y": 100,
+          "z": 4,
+          "width": 302,
+          "height": 96,
+          "config": "{\"name\": \"c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 954, \"y\": 100, \"z\": 4, \"width\": 302, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_agg_acquisition_roi.Cost per conversion\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Cost per conversion\"}, \"Name\": \"gold_agg_acquisition_roi.Cost per conversion\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cost per conversion'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"22D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 24,
+          "y": 212,
+          "z": 6,
+          "width": 612,
+          "height": 488,
+          "config": "{\"name\": \"day\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 212, \"z\": 6, \"width\": 612, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"columnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"gold_agg_acquisition_roi.date\"}], \"Y\": [{\"queryRef\": \"gold_agg_acquisition_roi.Return on ad spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"date\"}, \"Name\": \"gold_agg_acquisition_roi.date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Return on ad spend\"}, \"Name\": \"gold_agg_acquisition_roi.Return on ad spend\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"date\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Return on ad spend by day'\"}}}}}]}, \"objects\": {\"dataPoint\": [{\"properties\": {\"defaultColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E7C86'\"}}}}}}, \"selector\": {\"metadata\": \"gold_agg_acquisition_roi.Return on ad spend\"}}], \"categoryAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}"
+        },
+        {
+          "x": 652,
+          "y": 212,
+          "z": 7,
+          "width": 604,
+          "height": 488,
+          "config": "{\"name\": \"tbl\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 652, \"y\": 212, \"z\": 7, \"width\": 604, \"height\": 488}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"gold_agg_acquisition_roi.date\"}, {\"queryRef\": \"gold_agg_acquisition_roi.Total cost\"}, {\"queryRef\": \"gold_agg_acquisition_roi.Total conversions\"}, {\"queryRef\": \"gold_agg_acquisition_roi.Click through rate\"}, {\"queryRef\": \"gold_agg_acquisition_roi.Conversion rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"gold_agg_acquisition_roi\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"date\"}, \"Name\": \"gold_agg_acquisition_roi.date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Total cost\"}, \"Name\": \"gold_agg_acquisition_roi.Total cost\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Total conversions\"}, \"Name\": \"gold_agg_acquisition_roi.Total conversions\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Click through rate\"}, \"Name\": \"gold_agg_acquisition_roi.Click through rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"Conversion rate\"}, \"Name\": \"gold_agg_acquisition_roi.Conversion rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"date\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Every day, newest first'\"}}}}}]}, \"columnProperties\": {\"gold_agg_acquisition_roi.date\": {\"displayName\": \"Day\"}, \"gold_agg_acquisition_roi.Total cost\": {\"displayName\": \"Cost\"}, \"gold_agg_acquisition_roi.Total conversions\": {\"displayName\": \"Conversions\"}, \"gold_agg_acquisition_roi.Click through rate\": {\"displayName\": \"Click rate\"}, \"gold_agg_acquisition_roi.Conversion rate\": {\"displayName\": \"Conversion rate\"}}}}"
+        }
+      ]
+    }
+  ]
+}

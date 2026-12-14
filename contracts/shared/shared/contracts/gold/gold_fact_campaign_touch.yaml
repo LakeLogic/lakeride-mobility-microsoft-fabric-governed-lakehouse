@@ -246,9 +246,3 @@ links:
 upstream:
   - gold_dim_campaign
   - gold_dim_customer
-
-downstream:
-  - type: semantic_model
-    name: "sm_lakeride_marketing"
-    platform: powerbi
-    managed: false

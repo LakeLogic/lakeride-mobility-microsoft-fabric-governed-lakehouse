@@ -60,20 +60,20 @@ concepts:
     - Customer account
     - Organisation
   Contact:
-    definition: 'grain: one row per Salesforce contact'
+    definition: 'One row per Salesforce contact'
     identifier: Id
   Case:
-    definition: 'grain: one row per support case, updated as it moves from creation
+    definition: 'One row per support case, updated as it moves from creation
       to closure'
     identifier: Id
   Contract:
-    definition: 'grain: One row per Salesforce contract record.'
+    definition: 'One row per Salesforce contract record.'
     identifier: Id
   Opportunity:
-    definition: 'grain: one row per Salesforce opportunity'
+    definition: 'One row per Salesforce opportunity'
     identifier: Id
   Case status:
-    definition: 'grain: one row per Status'
+    definition: 'One row per Status'
     identifier: Status
 
 products:
