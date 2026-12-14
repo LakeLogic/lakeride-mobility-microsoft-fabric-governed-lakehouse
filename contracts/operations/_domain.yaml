@@ -122,6 +122,78 @@ products:
     - id: fact_ticket_enriched
       name: Enriched Tickets
       kind: table
+  - id: background_screening
+    name: Background Screening
+    description: Tracks driver background check progress, outcomes and adjudication decisions.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_background_checks
+      name: Gold — Fact Background Checks
+      kind: table
+      required: true
+    - id: gold_dim_background_checks_status
+      name: Gold — Dim Background Checks Status
+      kind: table
+      required: true
+    - id: gold_dim_result
+      name: Gold — Dim Result
+      kind: table
+      required: true
+    - id: gold_dim_adjudication
+      name: Gold — Dim Adjudication
+      kind: table
+      required: true
+  - id: driver_compliance
+    name: Driver Compliance
+    description: Holds driver licence and insurance certificate records used to verify driver compliance and vehicle use.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_dim_driver_licences
+      name: Gold — Dim Driver Licences
+      kind: table
+      required: true
+    - id: gold_dim_driving_licences
+      name: Gold — Dim Driving Licences (SCD2)
+      kind: table
+      required: true
+    - id: gold_fact_insurance_certificates
+      name: Gold — Fact Insurance Certificates
+      kind: table
+      required: true
+    - id: gold_dim_use
+      name: Gold — Dim Use
+      kind: table
+      required: true
+  - id: incident_reporting
+    name: Incident Reporting
+    description: Captures trust and safety incident reports and daily incident cost summaries by incident type.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_incident_reports
+      name: Gold — Fact Incident Reports
+      kind: table
+      required: true
+    - id: gold_dim_incident_type
+      name: Gold — Dim Incident Type
+      kind: table
+      required: true
+  - id: sms_messaging
+    name: SMS Messaging
+    description: Tracks individual and daily SMS activity, delivery status and message direction for messaging operations.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_sms_logs
+      name: Gold — Fact Sms Logs
+      kind: table
+      required: true
+    - id: gold_dim_sms_logs_status
+      name: Gold — Dim Sms Logs Status
+      kind: table
+      required: true
+    - id: gold_dim_direction
+      name: Gold — Dim Direction
+      kind: table
+      required: true
 
 # Hold period per layer (Lakehouse Studio).
 retention:

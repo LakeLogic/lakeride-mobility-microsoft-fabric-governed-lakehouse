@@ -12,6 +12,8 @@ info:
   table_name: '{gold_layer}_fact_rider_app_events'
   system: lakeride
   domain: marketplace
+  data_product: rider_app_engagement
+  data_product_output: gold_fact_rider_app_events
 
 model:
   fields:

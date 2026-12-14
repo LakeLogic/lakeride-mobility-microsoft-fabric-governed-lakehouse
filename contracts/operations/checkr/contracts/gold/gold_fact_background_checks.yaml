@@ -11,6 +11,8 @@ info:
   table_name: '{gold_layer}_fact_background_checks'
   system: checkr
   domain: operations
+  data_product: background_screening
+  data_product_output: gold_fact_background_checks
 
 model:
   fields:

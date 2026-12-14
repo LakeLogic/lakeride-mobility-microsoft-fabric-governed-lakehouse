@@ -120,6 +120,48 @@ products:
     - id: agg_acquisition_roi
       name: Google Ads Acquisition ROI
       kind: table
+  - id: cross_channel_campaign_performance
+    name: Cross-Channel Campaign Performance
+    description: Campaign performance across email and paid advertising channels for measuring reach, engagement and conversions.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_email_campaigns
+      name: Gold — Fact Email Campaigns
+      kind: table
+      required: true
+    - id: gold_meta_ads_fact_campaigns
+      name: Gold — Fact Campaigns (Meta Ads)
+      kind: table
+      required: true
+    - id: gold_google_ads_fact_campaigns
+      name: Gold — Fact Campaigns (Google Ads)
+      kind: table
+      required: true
+  - id: digital_behaviour_analytics
+    name: Digital Behaviour Analytics
+    description: Website and app activity together with the device, geography and event dimensions used to analyse visitor behaviour.
+    lifecycle: proposed
+    expected_outputs:
+    - id: gold_fact_sessions
+      name: Gold — Fact Sessions
+      kind: table
+      required: true
+    - id: gold_fact_app_events
+      name: Gold — Fact App Events
+      kind: table
+      required: true
+    - id: gold_dim_device_category
+      name: Gold — Dim Device Category
+      kind: table
+      required: true
+    - id: gold_dim_device_os
+      name: Gold — Dim Device Os
+      kind: table
+      required: true
+    - id: gold_dim_geo_country
+      name: Gold — Dim Geo Country
+      kind: table
+      required: true
 
 # Hold period per layer (Lakehouse Studio).
 retention:

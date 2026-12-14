@@ -12,6 +12,8 @@ info:
   table_name: '{gold_layer}_fact_trip_requests'
   system: lakeride
   domain: marketplace
+  data_product: ride_demand_and_fulfilment
+  data_product_output: gold_fact_trip_requests
 
 model:
   fields:
