@@ -128,5 +128,5 @@ contracts:
   - silver_lakeride_trip_requests
   - silver_lakeride_trip_completed
   - silver_lakeride_trip_cancellations
-  - silver_stripe_charges
+  - gold_fact_revenue_daily
   enabled: true

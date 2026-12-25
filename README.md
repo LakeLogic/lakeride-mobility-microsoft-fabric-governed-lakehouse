@@ -1,149 +1,113 @@
-# LakeRide: A governed data mesh on Microsoft Fabric
+# LakeRide: a governed mobility lakehouse on Microsoft Fabric
 
-**Build a decentralised Fabric lakehouse with shared governance.**
+**Can you trust yesterday's ride revenue?**
 
-A runnable reference project for reporting, analytics and AI, powered by LakeLogic and executable data contracts.
+A payment arrives before the completed trip it belongs to. The pipeline finishes successfully.
+Does that payment appear in yesterday's revenue?
 
-Every new source adds engineering work. When teams build ingestion, transformation and quality checks differently, maintenance grows, governance drifts, and reports and AI applications inherit the gaps.
+LakeRide is a fictional ride-hailing business built with synthetic data. Follow a trip from booking
+to payment and see how data contracts govern what reaches a report.
 
-**LakeLogic Core standardises ingestion, transformation, validation and materialisation through executable data contracts.** Schemas, ownership, quality rules and service levels sit alongside processing definitions. Agreed metrics and business concepts give people and AI agents shared definitions to work from.
+[Run on Microsoft Fabric](#quick-start) · [Trace the revenue figure](#how-ride-revenue-is-calculated) · [Browse the contracts](contracts/)
 
-LakeRide is a fictional ride-hailing business spanning seven domains and Bronze, Silver and Gold layers. It processes CSV, JSON, PDFs, images and Word documents through Fabric Spark notebooks, using OneLake and Delta Lake for storage, Fabric Data Pipelines for orchestration and a Variable Library for configuration. The contracts are the same ones that run in the [Databricks reference project](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse); only the platform layer differs.
+## The business in one picture
 
-> LakeRide is a fictional business using synthetic data. This is a community reference from the LakeLogic team, not an official Microsoft product.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/lakeride_ontology_dark.svg">
+  <img alt="LakeRide business ontology: 11 core concepts. Riders take trips, drivers carry them out, charges bill them, and refunds come off net revenue" src="docs/images/lakeride_ontology_light.svg" width="760">
+</picture>
+
+*The core concepts and how they relate. Circle size shows how many Silver contracts hold each one.
+The [business case](docs/business-case.md#business-ontology) lists every concept, its owner and the columns that join them.*
 
 ## Architecture
 
+| Domains | Source systems | Data contracts | Source pipelines |
+| ---: | ---: | ---: | ---: |
+| 7 | 14 | 163 | 14 |
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/lakeride_architecture_dark.png">
-  <img alt="LakeRide architecture: domains publish data products into per-domain OneLake lakehouses, governed by contracts as code" src="docs/images/lakeride_architecture_light.png">
+  <img alt="Domains publish data products into per-domain OneLake lakehouses, governed by contracts as code" src="docs/images/lakeride_architecture_light.png">
 </picture>
 
-Domains maintain their own contract trees and publish products in separate lakehouses (`lakeride_<domain>`). Shared Gold products consume outputs across domain boundaries; reusable notebooks and deployment tooling provide the common platform.
+Each domain has its own OneLake lakehouse. Fabric pipelines run shared Spark notebooks. Shared products combine data across domains.
+The [Open Lakehouse Contract](https://github.com/LakeLogic/open-lakehouse-contract) defines the
+specification. [LakeLogic Core](https://github.com/LakeLogic/LakeLogic) executes the pipelines.
 
-![The lakeride_marketplace lakehouse after a run: bronze, silver, gold, lakelogic and quarantine schemas, with checkpoints and landing files by system](docs/images/fabric_domain_lakehouse.png)
+## How ride revenue is calculated
 
-*LakeRide reference project · synthetic data. In Fabric after a run: the Marketplace lakehouse, with its own layer, quarantine and run-log schemas and its landing files.*
+1. **Marketplace** validates [completed trips](contracts/marketplace/lakeride/contracts/silver/silver_lakeride_trip_completed.yaml).
+   For example, a negative fare fails the minimum fare check.
+2. **Payments** supplies [charges](contracts/payments/stripe/contracts/silver/silver_stripe_charges.yaml), linked to trips by `trip_id`.
+3. **Shared** joins succeeded charges to completed trips in the [daily revenue contract](contracts/shared/shared/contracts/gold/gold_fact_revenue_daily.yaml),
+   converts them to GBP and takes off refunds, by city, vehicle type and day.
 
-<details>
-<summary>The workspace: one lakehouse per domain</summary>
+**The unmatched payment is excluded.** The join requires a matching completed trip.
+Before signing off the figure, reconcile unmatched charges and check for late or quarantined trips.
+A row with a missing exchange rate fails the `revenue_fx_complete` check and is held in quarantine, not published short.
 
-![The lakeride_dev workspace: a lakehouse and SQL analytics endpoint per domain, the lakelogic_settings Variable Library, and Notebooks and pipelines folders](docs/images/fabric_workspace_lakehouses.png)
+![Quarantined completed trips in Fabric, each row with the rule it broke](docs/images/fabric_quarantine_rows.png)
 
-*LakeRide reference project · synthetic data. Every domain lakehouse comes with its SQL analytics endpoint.*
+Quarantine explains configured row failures. A missing match in a join is a separate issue.
+The [business case](docs/business-case.md) walks through the wider story.
 
-</details>
+## Quick start
 
-**Why this is a mesh pattern:** domain-local definitions, consumer-facing products, reusable platform execution and shared governance conventions. Lakehouse separation and declared owners do not automatically establish team permissions; configure workspace roles and OneLake access explicitly.
+Running this uses paid compute. The input is synthetic, so you do not need credentials for live
+ride-hailing or payment systems.
 
-Domains: Marketplace, Payments, Operations, Marketing, Business, Reference and Shared. The contract tree is authoritative. [Explore the architecture](docs/architecture.md)
+**Before deploying**
 
-| Path | Contents |
-| --- | --- |
-| `contracts/` | Domain and system registries plus the same 163 contracts as Databricks |
-| `platform/fabric/notebooks/` | Setup, pipeline driver, test data, SLO checks, maintenance, erasure and retention |
-| `platform/fabric/pipelines/` | One pipeline per system, the mesh orchestrator and admin, monitor, privacy and test pipelines |
-| `platform/fabric/variables/` | `lakelogic_settings` Variable Library, with a `prod` value set |
-| `platform/fabric/deploy.py` | Creates lakehouses, uploads contracts and deploys every item through the Fabric REST API |
-| `platform/reports/` | Two semantic models and five Power BI reports, with the scripts that build and publish them |
+- An isolated demo workspace on a Fabric capacity (a trial works), with permission to create items.
+- An authenticated Azure CLI (`az login`).
+- Your workspace and lakehouse names in the [deployment target](platform/fabric/deploy/deployment_targets.json).
+- Some pipelines reset layers or overwrite outputs. Keep them away from production tables.
 
-## What you can learn
-
-| Your focus | What to inspect |
-| --- | --- |
-| Architecture | Domain boundaries, inherited settings and cross-domain dependencies |
-| Engineering | Contract-driven ingestion, transformations, incremental processing and orchestration |
-| Analytics | Gold facts, dimensions and a shared city/day marketplace-health product |
-| Governance | Ownership, quality rules, privacy operations, service expectations and their evidence |
-| Platform delivery | Fabric Git-format items, Variable Library value sets and repository validation |
-
-## Run the example
-
-Use an isolated demo workspace. You need an authenticated Azure CLI (`az login`), a Fabric capacity (Trial works) and permission to create items in the workspace.
-
-**Before deploying:** review the [deployment target](platform/fabric/deploy/deployment_targets.json) and replace environment-specific workspace and lakehouse names. Capacity usage incurs costs; synthetic inputs need no live source-system credentials.
-
-**Run independently or connect to LakeLogic Platform.** The pipelines can run without a LakeLogic Platform connection. Inspect pipeline run metadata and quality results in the LakeLogic tables within your lakehouses. If you have a LakeLogic Platform workspace, set the telemetry endpoint and supply the key at run time or from Key Vault to also send run metadata to the platform. Leave the endpoint empty to run independently.
+From the repository root:
 
 ```bash
 python platform/fabric/deploy.py --workspace lakeride_dev --lakehouse lakeride
 ```
 
-Add `--domain <domain>/<system>` to deploy a single system, or `--setup-only` to create the domain lakehouses, upload contracts and import notebooks without building pipelines. `--lakehouse` is the prefix of each domain's `lakeride_<domain>` lakehouse.
+Then run **`pl_data_00_mesh_orchestrator`** in the workspace. The seed pipeline makes the synthetic input.
 
-Then run **`pl_data_00_mesh_orchestrator`** in the workspace.
+### Verify the run
 
-![The mesh orchestrator pipeline: Business and Reference run first, then the systems that read them](docs/images/fabric_mesh_orchestrator.png)
+- Inspect accepted rows in the destination tables and rejected rows in the quarantine tables.
+- Check run status and quality results in the run log.
+- Query the revenue figure. In the `lakeride_shared` SQL endpoint, with default naming:
 
-*LakeRide reference project · synthetic data. The orchestrator runs each system's pipeline in dependency order: Business and Reference first, then the systems that read them.*
-
-<details>
-<summary>One pipeline per system, and a system run</summary>
-
-![The pipelines/data folder: the mesh orchestrator and one pipeline per system](docs/images/fabric_data_pipelines.png)
-
-*LakeRide reference project · synthetic data. Data pipelines in the workspace's `pipelines/data` folder.*
-
-![A LakeRide system running Bronze, Silver and Gold, all activities succeeded](docs/images/fabric_pipeline_run_medallion.png)
-
-*LakeRide reference project · synthetic data. One system's Bronze, Silver and Gold run.*
-
-</details>
-
-**Capacity.** Systems run one at a time, in dependency order, so the mesh fits a Trial capacity's Spark-session limits. Business and Reference run first, then the systems that read them.
-
-**Test without live sources.** `pl_test_synthetic_seed` generates synthetic inputs from Bronze contracts, including PDFs, images and Word documents. Synthetic rows carry a `_synthetic` marker through Silver and Gold.
-
-**Production stops synthetic data.** Activate the `prod` value set of `lakelogic_settings` in a production workspace. It sets `synthetic_data` to `false`, and the seed refuses to run.
-
-**Check parameters before running or rerunning:** demo pipelines can reset selected layers, and some products overwrite their outputs. Checkpoints and seed settings also affect reruns. Do not run reset-oriented pipelines against production tables.
-
-## Sample reports
-
-Five Power BI reports read the Gold tables through two semantic models, all in [`platform/reports/`](platform/reports/):
-
-| Report | What it answers |
-| --- | --- |
-| Executive (4 pages) | Revenue, take rate and completion, by day and city; refunds and cancellations; gross to net revenue step by step |
-| Campaign ROI | What the Google ads cost and what they brought back |
-| Acquisition cost | What a new rider costs, by campaign |
-| Channel spend | Where the marketing money goes |
-| Revenue by city | Revenue, refunds and trips for each city |
-
-After the pipelines have run, publish them to the workspace:
-
-```bash
-python platform/reports/deploy_to_fabric.py --workspace-id <workspace id>
+```sql
+SELECT kpi_date, city_code, vehicle_type,
+       gross_revenue_amount, refund_amount, net_revenue_amount
+FROM gold.gold_fact_revenue_daily
+ORDER BY kpi_date DESC, city_code;
 ```
 
-The script finds the workspace's SQL endpoint. Then sign in once under each semantic model's data source credentials in Fabric. To change a report, edit `make_report.py` and run it again.
+## Business definitions and AI agents
 
-## Follow one data product
+**Your team and AI agents work from the same contracts.**
 
-**How do trip demand, completion and revenue vary by city and day?**
+For example, [Marketplace](contracts/marketplace/_domain.yaml) describes business relationships,
+ownership and service levels. System registries define dependencies. Table contracts specify
+fields, transformations and validation rules. Together they give a catalogue or an AI agent
+context for interpreting a metric and tracing its inputs.
 
-Follow Marketplace requests and completed trips, join Payments charges, and inspect the Shared marketplace-health mart. Its grain is one row per `(kpi_date, city_code)`. Inspect accepted and rejected rows alongside run status, not just whether the pipeline finished.
+LakeLogic Platform agents can propose changes through pull requests for human review.
+The agents are separate from this repository. See [an example change in the Databricks project](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse/pull/74)
+and the [agent metadata guide](docs/implementation-guide.md#how-ai-agents-work-from-it).
 
-## Evidence and limitations
+## Documentation
 
-![Quarantined completed trips in Fabric, each row with the rule it broke, its contract, domain and run](docs/images/fabric_quarantine_rows.png)
+| Goal | Guide |
+| --- | --- |
+| Understand the business, its owners and every concept | [Business case](docs/business-case.md) |
+| Deploy, run again and see what is untested | [Implementation guide](docs/implementation-guide.md) |
+| Add a source or adapt the architecture | [Architecture reference](docs/architecture.md) |
+| Publish the five Power BI reports | [Report guide](docs/implementation-guide.md#sample-reports) · [Report files](platform/reports/) |
 
-*LakeRide reference project · synthetic data. Rows held in `quarantine_silver_lakeride_trip_completed`, each with the rule it broke (here `fare_amount_range_min`), its contract, domain and run. Use your deployment's tables and logs to verify the revision you run.*
+Synthetic runs demonstrate the design. Before production use, validate permissions, recovery,
+performance and business rules in your environment. Review the [limitations](docs/implementation-guide.md#evidence-and-limitations).
 
-<details>
-<summary>Run summary with quality results</summary>
-
-![Run summary with quality results](docs/images/fabric_run_summary_quality.png)
-
-</details>
-
-- Configured row failures may enter quarantine; dataset gates and execution errors can stop a run.
-- Contract definitions and CI checks are distinct from successful Fabric execution. Use dated runs and output checks for the exact revision deployed.
-- Synthetic tests do not establish production performance, security or business correctness. Retention and erasure pipelines do not establish end-to-end GDPR compliance.
-- Review permissions, realistic SLOs, recovery and operating costs before production use.
-
-## Explore further
-
-[Contract specification](https://github.com/LakeLogic/open-lakehouse-contract) | [LakeLogic Core runtime](https://github.com/LakeLogic/LakeLogic) | [Databricks reference project](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse) | [Architecture reference](docs/architecture.md)
-
-<sub>Platform layer generated by LakeLogic Lakehouse Studio from the Databricks reference contracts.</sub>
+<sub>A community reference from the LakeLogic team, not an official Microsoft product. The same contracts also run on [Databricks](https://github.com/LakeLogic/lakeride-mobility-databricks-governed-lakehouse). [Apache 2.0 licensed](LICENSE).</sub>

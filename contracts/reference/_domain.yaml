@@ -4,6 +4,7 @@
 # governance seal: sha256:f73b1d4ee46b840f739932844b48ac4c237a543305f8673f2258a48d95d17a7c
 # source: estate snapshot snap-8db66a0e80c042cd
 domain: reference
+description: "Holds the cities, zones and exchange rates that every other domain shares."
 
 # ── Domain Ownership ────────────────────────────────────────────────────────
 # Reference / lookup data (city master, vehicle types, currency tables, etc.).
@@ -131,6 +132,7 @@ silver_layer: silver
 gold_layer: gold
 
 # ── Data Products ──────────────────────────────────────────────────────────
+
 products:
   - id: reference_data
     name: Reference Data
@@ -170,83 +172,85 @@ products:
       name: FX Rate Daily
       kind: table
 
+relationships:
+- from: City
+  verb: is divided into
+  to: Zone
+  cardinality: one_to_many
+  x-columns:
+    City: city_code
+    Zone: city_code
+- from: City
+  verb: hosts
+  to: Trip
+  cardinality: one_to_many
+  x-columns:
+    City: city_code
+    Trip: city_code
+- from: Vehicle type
+  verb: classifies
+  to: Driver
+  cardinality: one_to_many
+  x-columns:
+    Vehicle type: vehicle_type_code
+    Driver: vehicle_type
+- from: Cancellation reason
+  verb: explains
+  to: Trip cancellation
+  cardinality: one_to_many
+  x-columns:
+    Cancellation reason: reason_code
+    Trip cancellation: cancel_reason_code
+- from: Currency
+  verb: prices
+  to: Charge
+  cardinality: one_to_many
+  x-columns:
+    Currency: currency_code
+    Charge: currency
+- from: Payment method
+  verb: pays
+  to: Charge
+  cardinality: one_to_many
+  x-columns:
+    Payment method: payment_method_code
+    Charge: payment_method_type
+- from: Currency
+  verb: is quoted in
+  to: Daily FX rate
+  cardinality: one_to_many
+  x-columns:
+    Currency: currency_code
+    Daily FX rate: base_currency
+- from: City
+  verb: is home to
+  to: Driver
+  cardinality: one_to_many
+  x-columns:
+    City: city_code
+    Driver: city_code
+
 concepts:
-  Daily FX rate:
-    definition: The daily conversion rate between two currencies, sourced from an
-      internal feed.
-    also_called:
-    - Fx rate daily
-    - Exchange rate
-    - FX rate
-    - Currency rate
   City:
-    definition: 'A reference list of cities used across internal systems, each identified
-      by a short code paired with its country code so city details can be linked to
-      other records and grouped for regional reporting. Alongside the display name
-      sit the practical details for running business in a place: its standard time
-      zone, the currency normally used there, and a geographic boundary used to tell
-      whether a location falls inside the city area. Records also carry the dates
-      a market opened and, where applicable, closed, so current reporting can exclude
-      cities no longer active.'
+    definition: A city where LakeRide runs, with its time zone, currency and launch date.
     identifier: city_code
-  Cancellation reason:
-    definition: A reference list of cancellation reason codes, each with a human-readable
-      label, the party responsible (such as customer, driver or platform), and flags
-      for whether a cancellation fee applies and whether the cancellation counts against
-      the driver's rating, plus a severity value used to prioritise follow-up. The
-      codes exist to link cancellations back to their explanation across systems,
-      and the fee and rating flags drive billing, customer communication and driver
-      performance scoring.
-    identifier: reason_code
-  Country:
-    definition: A reference list of countries, each identified by its standard three-letter
-      code and, where available, its two-letter code and numeric identifier, alongside
-      the country's name, broad geographic region and finer sub-region. The codes
-      support cross-system matching and compact country references, while the region
-      and sub-region values allow geographic grouping and reporting. Only the three-letter
-      code is guaranteed present; every other attribute may be missing.
-    identifier: country_alpha3
-  Currency:
-    definition: A reference list of currencies, each identified by its short code
-      and, where known, the numeric identifier some payment networks use instead,
-      the human-readable name, the display symbol, and the number of decimal places
-      amounts are normally divided into. It comes from an internal source and serves
-      as the key for matching currency details to transactions and balances.
-    identifier: currency_code
-  Date:
-    definition: A calendar reference covering individual dates with their year, quarter,
-      month, day and ISO week, plus readable month and weekday names for reporting.
-      Each date is flagged for weekend and for recognised United States and United
-      Kingdom public holidays, so business-day reporting can be adjusted. The dates
-      are seeded internally rather than sourced from an operational system.
-    identifier: date_key
-  Payment method:
-    definition: A reference list of payment methods, each identified by a short code
-      and a customer-facing name, with the payment channel or network it runs on such
-      as card, bank transfer or wallet. Each entry also records whether the method
-      requires extra customer verification, like a one-time code, before a payment
-      can complete, and whether its funds settle immediately or after a delay. The
-      contract does not state which internal system supplies the list or how it is
-      maintained.
-    identifier: payment_method_code
-  Surge tier:
-    definition: A reference list of pricing surge tiers, each identified by a short
-      code and bounded by the lowest and highest price multipliers that apply while
-      the tier is in effect. Each tier also carries a human-readable label for display
-      and a flag indicating whether riders should be notified when that tier applies.
-      The contract does not state the originating system or how the values are sourced.
-    identifier: surge_tier_code
-  Vehicle type:
-    definition: A reference list of vehicle types, each identified by a short code
-      and carrying a human-readable name used when describing a vehicle category to
-      staff and customers. Alongside the name it records the passenger capacity the
-      type is designed to carry, the product or service tier the type belongs to,
-      and whether the type must pass an inspection before use. The codes exist so
-      vehicle records can be linked back to their type.
-    identifier: vehicle_type_code
   Zone:
-    definition: The neighbourhood zones each town is divided into, the lowest level
-      of the geography (zone within town, town within county, county within region,
-      region within country), with each zone's centre and its share of the town's
-      trips.
+    definition: A neighbourhood within a city, used for pickup and drop off.
     identifier: zone_code
+  Vehicle type:
+    definition: A class of vehicle, with its seats and service tier.
+    identifier: vehicle_type_code
+  Cancellation reason:
+    definition: Why a trip was cancelled, who is responsible, and whether a fee applies.
+    identifier: reason_code
+  Currency:
+    definition: A currency, with its symbol and decimal places.
+    identifier: currency_code
+  Payment method:
+    definition: A way to pay, such as card or wallet, and whether it settles at once.
+    identifier: payment_method_code
+  Daily FX rate:
+    definition: The rate between two currencies on one day.
+    identifier: rate_date
+    also_called:
+    - Exchange rate

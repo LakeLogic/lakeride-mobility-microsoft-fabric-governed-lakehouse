@@ -1,4 +1,5 @@
 domain: shared
+description: "Brings several domains together to show revenue, marketplace health and each driver in full."
 
 # ── Domain Ownership ────────────────────────────────────────────────────────
 # Platform Data Engineering builds and runs the cross-domain Gold marts. Each mart
@@ -113,6 +114,7 @@ silver_layer: silver
 gold_layer: gold
 
 # ── Data Products ──────────────────────────────────────────────────────────
+
 products:
   - id: marketplace_health
     name: Marketplace Health
@@ -160,3 +162,14 @@ products:
     - id: fact_campaign_touch
       name: Campaign Touch
       kind: table
+
+concepts:
+  Net revenue:
+    definition: What riders paid for completed trips, less what was refunded to them.
+    identifier: net_revenue_amount
+    not_to_be_confused_with: Gross revenue, which leaves out the refunds.
+  Campaign touch:
+    definition: One contact a campaign made with a person, such as an email opened, a push delivered or a web visit.
+    identifier: touch_id
+    also_called:
+    - Marketing touchpoint
