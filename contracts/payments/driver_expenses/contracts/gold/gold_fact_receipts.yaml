@@ -166,17 +166,17 @@ metadata:
 
 metrics:
   - name: Expense receipts
-    of: Receipt
+    of: Expense receipt
     expression: COUNT(*)
     additivity: additive
     description: Expense receipts drivers submitted.
   - name: Expense total
-    of: Receipt
+    of: Expense receipt
     expression: SUM(total_amount)
     additivity: additive
     description: The total on drivers' expense receipts, VAT included.
   - name: Expense VAT total
-    of: Receipt
+    of: Expense receipt
     expression: SUM(vat_amount)
     additivity: additive
     description: The VAT on drivers' expense receipts.

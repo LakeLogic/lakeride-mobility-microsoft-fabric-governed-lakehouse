@@ -4,6 +4,7 @@
 # governance seal: sha256:f73b1d4ee46b840f739932844b48ac4c237a543305f8673f2258a48d95d17a7c
 # source: estate snapshot snap-8db66a0e80c042cd
 domain: operations
+description: "Keeps the service safe and running, from driver checks to incidents and support."
 
 # ── Domain Ownership ────────────────────────────────────────────────────────
 ownership:
@@ -113,6 +114,12 @@ silver_layer: silver
 gold_layer: gold
 
 # ── Data Products ──────────────────────────────────────────────────────────
+# Hold period per layer (Lakehouse Studio).
+retention:
+  bronze: P7D
+  silver: P90D
+  gold: P7Y
+
 products:
   - id: customer_support
     name: Customer Support
@@ -195,66 +202,19 @@ products:
       kind: table
       required: true
 
-# Hold period per layer (Lakehouse Studio).
-retention:
-  bronze: P7D
-  silver: P90D
-  gold: P7Y
-
-relationships:
-- from: Driver licence
-  verb: is versioned as
-  to: Driving licence
-  cardinality: one_to_many
 concepts:
-  Driver licence:
-    definition: Driver licence records captured from Checkr background checks, holding
-      the holder's name, date of birth and licence number alongside the issuing authority
-      and jurisdiction, expiry date and the vehicle classes the holder is permitted
-      to drive. Each row traces back to the source document it was extracted from,
-      and the licence number is the identifier used to match a licence to the correct
-      driver. The licence number and date of birth are flagged as personal data.
   Background check:
-    definition: Background screening reports for drivers and workers, sourced from
-      Checkr, each identified by a report identifier and linked to the person's operational
-      record. The content is largely personal data — full legal name, date of birth,
-      the last four digits of the Social Security number, driver's licence number
-      and residential address — alongside the screening's status, its overall result,
-      the final adjudication decision, and when it was requested and completed.
+    definition: A screening report on a driver, with its result and final decision.
     identifier: report_id
   Driving licence:
-    definition: 'One row per driver licence record'
-  Incident report:
-    definition: 'One row per trust and safety incident report'
-  Sms log:
-    definition: Individual text messages sent and received through Twilio, each traced
-      by a unique message identifier and captured with its full text content, direction,
-      and delivery status from queued through to delivered or failed. The records
-      carry personal contact data in the form of recipient and sender phone numbers,
-      along with per-message charges and their currency basis for cost tracking and
-      billing reconciliation. Timestamps for sending and confirmed delivery, plus
-      failure codes where messages did not arrive, support measurement of delivery
-      speed and diagnosis of problems.
-    identifier: message_sid
-  Support ticket:
-    definition: Customer support tickets raised through Zendesk, capturing how each
-      case first reached the team, the issue itself, and its progress through open,
-      pending and solved stages, along with priority, channel, assigned agent and
-      any categorising labels. Tickets can be tied back to a specific rider, trip,
-      driver and charge, so billing and ride-related questions can be traced to the
-      journey that prompted them.
-    identifier: ticket_id
+    definition: A driver's licence, read from the document uploaded at sign up.
+    identifier: licence_no
   Insurance certificate:
-    definition: 'One row per insurance certificate issued to a driver'
-  Background check status:
-    definition: 'One row per status'
-    identifier: status
-  Sms log status:
-    definition: A reference list of SMS delivery and processing statuses, such as
-      delivered, failed or pending, drawn from Twilio SMS logs, with each status linked
-      to the system where it was captured and to related activity elsewhere via a
-      unique identifier that uses -1 for unknown or unrecorded statuses.
-    identifier: status
-  Support ticket status:
-    definition: 'One row per status'
-    identifier: status
+    definition: Proof that a driver's vehicle is insured, with the cover dates.
+    identifier: policy_reference
+  Incident report:
+    definition: A safety incident on a trip, with what happened and its estimated cost.
+    identifier: incident_id
+  Support ticket:
+    definition: A question or complaint from a rider or driver, from first contact to solved.
+    identifier: ticket_id

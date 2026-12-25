@@ -7,7 +7,7 @@ info:
   table_name: '{gold_layer}_mart_marketplace_health'
   description: >
     Cross-domain marketplace KPIs per (kpi_date, city_code). Joins
-    requests / completed trips / cancellations / charges / driver
+    requests / completed trips / cancellations / daily revenue / driver
     activity into one snapshot per city per day. Powers the executive
     marketplace dashboard.
   target_layer: gold
@@ -68,7 +68,7 @@ model:
     # ── Revenue ──
     - name: gross_revenue_amount
       type: float
-      description: "Sum of stripe_charges.amount linked to completed trips on kpi_date."
+      description: "Gross revenue in GBP from gold_fact_revenue_daily: succeeded charges for completed trips, dated by the day the charge was created."
     - name: revenue_per_active_rider
       type: float
       description: "gross_revenue_amount ÷ NULLIF(active_riders, 0)"
@@ -92,8 +92,9 @@ source:
 
 transformations:
   # Independent per-(kpi_date, city_code) aggregations unioned on a key spine,
-  # all dated on requested_at so requested_trips >= completed/cancelled holds by
-  # construction. Physical LINK reads (source/src would be projected to model).
+  # trips all dated on requested_at so requested_trips >= completed/cancelled holds by
+  # construction. Revenue is not worked out again here: it comes from gold_fact_revenue_daily,
+  # the one definition, dated by the day the charge was created. Physical LINK reads (source/src would be projected to model).
   - phase: pre
     sql: |
       WITH req AS (
@@ -111,15 +112,15 @@ transformations:
         FROM mp_cancels GROUP BY to_date(requested_at), city_code
       ),
       rev AS (
-        SELECT to_date(t.requested_at) AS kpi_date, t.city_code,
-               SUM(CAST(ch.amount AS double)) AS gross_revenue_amount
-        FROM pay_charges ch JOIN mp_trips t ON ch.trip_id = t.trip_id
-        GROUP BY to_date(t.requested_at), t.city_code
+        SELECT kpi_date, city_code, SUM(gross_revenue_amount) AS gross_revenue_amount
+        FROM fact_revenue_daily GROUP BY kpi_date, city_code
+        HAVING SUM(gross_revenue_amount) <> 0
       ),
       keys AS (
         SELECT kpi_date, city_code FROM req
         UNION SELECT kpi_date, city_code FROM tr
         UNION SELECT kpi_date, city_code FROM can
+        UNION SELECT kpi_date, city_code FROM rev
       )
       SELECT k.kpi_date, k.city_code,
              dd.date_key                                   AS date_key,
@@ -174,9 +175,9 @@ links:
   - name: mp_cancels
     type: table
     path: "table:`{domain_catalog_prefix}_marketplace`.silver.silver_lakeride_trip_cancellations"
-  - name: pay_charges
+  - name: fact_revenue_daily
     type: table
-    path: "table:`{domain_catalog_prefix}_payments`.silver.silver_stripe_charges"
+    path: "table:{gold_root}.{gold_layer}_fact_revenue_daily"
   - name: gold_dim_date
     type: table
     path: "table:`{domain_catalog_prefix}_reference`.{gold_layer}.{gold_layer}_dim_date"
@@ -185,6 +186,7 @@ links:
     path: "table:`{domain_catalog_prefix}_reference`.{gold_layer}.{gold_layer}_dim_city_master"
 
 upstream:
+  - gold_fact_revenue_daily
   - gold_dim_date
   - gold_dim_city_master
 

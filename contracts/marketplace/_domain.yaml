@@ -4,6 +4,7 @@
 # governance seal: sha256:f73b1d4ee46b840f739932844b48ac4c237a543305f8673f2258a48d95d17a7c
 # source: estate snapshot snap-8db66a0e80c042cd
 domain: marketplace
+description: "Brings riders and drivers together, and records every trip."
 
 # ── Domain Ownership ────────────────────────────────────────────────────────
 ownership:
@@ -155,6 +156,7 @@ silver_layer: silver
 gold_layer: gold
 
 # ── Data Products ──────────────────────────────────────────────────────────
+
 products:
   - id: trip_performance
     name: Trip Performance
@@ -236,121 +238,193 @@ products:
       required: true
 
 relationships:
-- from: Driver
-  verb: is screened by
-  to: Background check
-  cardinality: one_to_many
-- from: Driver
-  verb: generates
-  to: Driver telemetry
-  cardinality: one_to_many
-- from: Driver
-  verb: raises
-  to: Support ticket
-  cardinality: one_to_many
-- from: Driver
-  verb: is named in
-  to: Trip cancellation
-  cardinality: one_to_many
-- from: Driver
-  verb: carries out
-  to: Trip completed
-  cardinality: one_to_many
-- from: Rider
-  verb: generates
-  to: Rider app event
-  cardinality: one_to_many
-- from: Rider
-  verb: raises
-  to: Support ticket
-  cardinality: one_to_many
-- from: Rider
-  verb: cancels
-  to: Trip cancellation
-  cardinality: one_to_many
-- from: Rider
-  verb: takes
-  to: Trip completed
-  cardinality: one_to_many
 - from: Rider
   verb: places
   to: Trip request
   cardinality: one_to_many
-- from: Trip completed
+  x-columns:
+    Rider: rider_id
+    Trip request: rider_id
+- from: Rider
+  verb: takes
+  to: Trip
+  cardinality: one_to_many
+  x-columns:
+    Rider: rider_id
+    Trip: rider_id
+- from: Driver
+  verb: carries out
+  to: Trip
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Trip: driver_id
+- from: Rider
+  verb: is named in
+  to: Trip cancellation
+  cardinality: one_to_many
+  x-columns:
+    Rider: rider_id
+    Trip cancellation: rider_id
+- from: Driver
+  verb: is named in
+  to: Trip cancellation
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Trip cancellation: driver_id
+- from: Driver
+  verb: sends
+  to: Location ping
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Location ping: driver_id
+- from: Rider
+  verb: generates
+  to: Rider app event
+  cardinality: one_to_many
+  x-columns:
+    Rider: rider_id
+    Rider app event: rider_id
+- from: Trip
   verb: is billed by
   to: Charge
   cardinality: one_to_many
   x-columns:
+    Trip: trip_id
     Charge: trip_id
-    Trip completed: trip_id
+- from: Driver
+  verb: is screened by
+  to: Background check
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Background check: driver_id
+- from: Driver
+  verb: holds
+  to: Driving licence
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Driving licence: driver_id
+- from: Driver
+  verb: is insured by
+  to: Insurance certificate
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Insurance certificate: driver_id
+- from: Driver
+  verb: is paid by
+  to: Payout
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Payout: driver_id
+- from: Driver
+  verb: claims
+  to: Expense receipt
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Expense receipt: driver_id
+- from: Rider
+  verb: raises
+  to: Support ticket
+  cardinality: one_to_many
+  x-columns:
+    Rider: rider_id
+    Support ticket: rider_id
+- from: Driver
+  verb: raises
+  to: Support ticket
+  cardinality: one_to_many
+  x-columns:
+    Driver: driver_id
+    Support ticket: driver_id
+- from: Trip
+  verb: is reported in
+  to: Incident report
+  cardinality: one_to_many
+  x-columns:
+    Trip: trip_id
+    Incident report: trip_id
+- from: Trip
+  verb: earns
+  to: Net revenue
+  cardinality: many_to_many
+  x-columns:
+    Trip: city_code
+    Net revenue: city_code
+- from: Rider
+  verb: receives
+  to: Push notification
+  cardinality: one_to_many
+  x-columns:
+    Rider: rider_id
+    Push notification: rider_id
+- from: Rider
+  verb: is reached by
+  to: Campaign touch
+  cardinality: one_to_many
+- from: Trip request
+  verb: starts in
+  to: Zone
+  cardinality: many_to_one
+  x-columns:
+    Trip request: pickup_zone_code
+    Zone: zone_code
+- from: Trip
+  verb: ends in
+  to: Zone
+  cardinality: many_to_one
+  x-columns:
+    Trip: dropoff_zone_code
+    Zone: zone_code
+- from: Trip
+  verb: is tracked by
+  to: Location ping
+  cardinality: one_to_many
+  x-columns:
+    Trip: trip_id
+    Location ping: trip_id
+- from: Trip
+  verb: is asked about in
+  to: Support ticket
+  cardinality: one_to_many
+  x-columns:
+    Trip: trip_id
+    Support ticket: trip_id
+
 concepts:
-  Driver:
-    definition: Driver profiles for the Lakeride marketplace hold each driver's identity
-      and contact details — full name, email, phone, date of birth, home address,
-      driving licence number and vehicle registration plate — alongside the vehicle
-      category they operate and the last four digits of their payout bank account.
-      Operational fields record the city market they work in, when they signed up,
-      their current account status and their average customer rating, with a last-updated
-      timestamp showing how current each record is.
-    identifier: driver_id
   Rider:
-    definition: Rider account records from the Lakeride marketplace, one row per rider,
-      linking each person to their trips, payments and support history. The profile
-      carries personal data — full name, email address, phone number, date of birth
-      and home address — alongside the city code they are associated with, the date
-      they signed up and their current account status. Preferred payment method and
-      the timestamp of the last profile change support billing and keep the record's
-      currency visible.
+    definition: A person with a LakeRide account who books trips.
     identifier: rider_id
-  Trip completed:
-    definition: Completed ride records from the Lakeride marketplace, each identified
-      by a trip and linked to the rider who booked it and the driver who carried it
-      out, with pickup and drop-off coordinates that constitute sensitive location
-      data. The trips carry the commercial detail of the journey — fare before tip,
-      any surge uplift, tip amount, payment method, distance and duration — alongside
-      timestamps from request through pickup to drop-off, the city and service tier,
-      and the ratings each side gave the other. Free-text notes may hold context for
-      support or disputes.
-    identifier: trip_id
-  Driver telemetry:
-    definition: Individual location pings from drivers on the marketplace, each carrying
-      the driver's latitude and longitude, speed, heading and positional accuracy
-      at the moment it was recorded, along with the driver's working status and the
-      trip they were on. Readings are tied to a specific driver and city, and timestamped
-      so activity can be ordered and analysed over time. The coordinates are flagged
-      as personal data, so the location detail is sensitive.
-    identifier: telemetry_id
+    also_called:
+    - Passenger
+    - Customer
+  Driver:
+    definition: A person who carries out trips in their own vehicle.
+    identifier: driver_id
   Trip request:
-    definition: Each record captures a single ride request placed by a rider, identified
-      by a unique request reference and linked to the customer who made it, along
-      with the service category requested and the city where it took place. It holds
-      sensitive pickup and dropoff coordinates as well as the request timestamp, estimated
-      fare, estimated driver arrival time, and the surge multiplier applied under
-      high demand.
+    definition: A rider asking for a ride, with the estimated fare and surge multiplier.
     identifier: request_id
-  Rider app event:
-    definition: Records of rider activity in the Lakeride app, capturing actions such
-      as opening a screen or requesting a ride along with the screen involved, the
-      time, the app version and platform, and the city or market the event belongs
-      to. Each event carries additional context stored as structured text, and some
-      records include personal data — the rider's device identifier and the network
-      address they connected from — that requires privacy care. Events can be linked
-      to individual riders and traced or de-duplicated by a unique event identifier.
-    identifier: event_id
+    not_to_be_confused_with: Trip. Not every request becomes a trip.
+  Trip:
+    definition: A completed ride, with fare, tip, distance and both ratings.
+    identifier: trip_id
+    also_called:
+    - Ride
+    - Completed trip
   Trip cancellation:
-    definition: Cancellations of booked rides, recorded with the trip, rider and driver
-      involved and which side of the marketplace called it off, along with a coded
-      reason and the market or city where it happened. Each record carries the request
-      and cancellation timestamps, so the gap between them can be measured, and any
-      fee charged to the cancelling party. Records originate from the Lakeride marketplace
-      system.
+    definition: A booked ride called off by the rider, the driver or the platform, with a reason and any fee.
     identifier: cancellation_id
-  Driver telemetry status:
-    definition: Driver telemetry status records show, for each driver, whether their
-      telemetry feed is currently active, inactive or otherwise reporting, so teams
-      can see at a glance how each driver is reporting. Each record carries a surrogate
-      identifier used to link the status to related data elsewhere, with a placeholder
-      value marking records whose true identity is unknown. Records also note the
-      source system they originated from, supporting traceability back to where the
-      status came from.
-    identifier: status
+  Location ping:
+    definition: One reading of a driver's position and speed.
+    identifier: telemetry_id
+    also_called:
+    - Driver telemetry
+  Rider app event:
+    definition: One action a rider took in the app, such as opening a screen.
+    identifier: event_id
