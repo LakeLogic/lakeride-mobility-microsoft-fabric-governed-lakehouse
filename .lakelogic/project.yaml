@@ -1,0 +1,5 @@
+# The name this blueprint has when you open it in LakeLogic Lakehouse Studio.
+# It holds no secret. Your own project gets its own ID when you open it as a design.
+schema: lakelogic.project/v1
+project_id: blueprint-lakeride-fabric
+project_name: LakeRide Lakehouse on Fabric
